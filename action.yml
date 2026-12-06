@@ -1,0 +1,33 @@
+name: Agent Eval Gate
+description: Fail a pull request when an AI agent regresses on cost, reliability, loops or eval pass rate, without failing on noise.
+branding: { icon: shield, color: blue }
+inputs:
+  mode: { description: "traces or evals", required: true }
+  baseline: { description: "traces mode: baseline traces.jsonl" }
+  candidate: { description: "traces mode: candidate traces.jsonl" }
+  dataset: { description: "evals mode: dataset JSONL (id, input, grader, expected, tags)" }
+  outputs: { description: "evals mode: your agent's outputs JSONL (id, output)" }
+  min-pass-rate: { description: "evals mode: minimum pass rate", default: "0.8" }
+  baseline-pass-rate: { description: "evals mode: previous pass rate; fail if it drops more than max-drop" }
+  max-drop: { description: "evals mode: allowed drop versus baseline", default: "0.03" }
+  fail-on-warn: { description: "traces mode: also fail on warnings", default: "false" }
+  thresholds: { description: "traces mode: JSON file overriding default thresholds" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+        FAIL_WARN: ${{ inputs.fail-on-warn }}
+      run: |
+        if [ "$MODE" = "traces" ]; then
+          args=(traces "${{ inputs.baseline }}" "${{ inputs.candidate }}")
+          [ -n "${{ inputs.thresholds }}" ] && args+=(--thresholds "${{ inputs.thresholds }}")
+          [ "$FAIL_WARN" = "true" ] && args+=(--fail-on-warn)
+        else
+          args=(evals "${{ inputs.dataset }}" "${{ inputs.outputs }}" --min-pass-rate "${{ inputs.min-pass-rate }}" --max-drop "${{ inputs.max-drop }}")
+          [ -n "${{ inputs.baseline-pass-rate }}" ] && args+=(--baseline-pass-rate "${{ inputs.baseline-pass-rate }}")
+        fi
+        agent-eval-gate "${args[@]}"

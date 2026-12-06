@@ -1,0 +1,10 @@
+{"id": "c0", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["b"]}
+{"id": "c1", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["a"]}
+{"id": "c2", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["b"]}
+{"id": "c3", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["a"]}
+{"id": "c4", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["b"]}
+{"id": "c5", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["a"]}
+{"id": "c6", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["b"]}
+{"id": "c7", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["a"]}
+{"id": "c8", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["b"]}
+{"id": "c9", "input": "q", "grader": "contains", "expected": ["ok"], "tags": ["a"]}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-eval-gate"
+version = "1.0.0"
+description = "CI gate for AI agents: statistical regression checks on traces and eval pass rates"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+agent-eval-gate = "agent_eval_gate.cli:main"
+
+[tool.setuptools]
+packages = ["agent_eval_gate"]
